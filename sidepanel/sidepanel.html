@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Collector</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <h1>Web Collector</h1>
+      <div class="header-actions">
+        <button id="btn-sync" class="icon-btn" title="同步">⟳</button>
+        <button id="btn-settings" class="icon-btn" title="设置">⚙</button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="搜索收藏..." />
+    </div>
+    <div id="sync-status" class="sync-status"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">文件夹</div>
+        <div id="folder-tree" class="folder-tree"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">标签</div>
+        <div id="tag-cloud" class="tag-cloud"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="toolbar" class="toolbar">
+        <span id="item-count" class="item-count"></span>
+        <div class="toolbar-actions">
+          <select id="sort-select">
+            <option value="newest">最新优先</option>
+            <option value="oldest">最早优先</option>
+            <option value="title">按标题</option>
+          </select>
+          <select id="type-filter">
+            <option value="">全部类型</option>
+            <option value="page">网页</option>
+            <option value="text">文字</option>
+            <option value="image">图片</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="item-list" class="item-list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon">📦</div>
+        <div class="empty-text">暂无收藏</div>
+        <div class="empty-hint">右键网页或点击扩展图标开始收藏</div>
+      </div>
+      <div id="no-results" class="empty-state" hidden>
+        <div class="empty-icon">🔍</div>
+        <div class="empty-text">没有匹配结果</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="detail-modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="detail-title"></h3>
+        <button id="modal-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-field">
+          <label>标题</label>
+          <input type="text" id="edit-title" />
+        </div>
+        <div class="detail-field">
+          <label>标签</label>
+          <div class="tag-input-wrap">
+            <div id="edit-tags-container" class="tag-input-container"></div>
+            <input type="text" id="edit-tags-input" placeholder="输入标签后回车" />
+          </div>
+        </div>
+        <div class="detail-field">
+          <label>文件夹</label>
+          <input type="text" id="edit-folder" />
+        </div>
+        <div class="detail-field">
+          <label>内容</label>
+          <div id="detail-content" class="detail-content"></div>
+        </div>
+        <div class="detail-field" id="detail-url-field">
+          <label>来源</label>
+          <a id="detail-url" href="#" target="_blank" class="detail-link"></a>
+        </div>
+        <div class="detail-meta">
+          <span id="detail-type" class="type-badge"></span>
+          <span id="detail-date" class="detail-date"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-delete" class="btn-danger">删除</button>
+        <button id="btn-save" class="btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/collector.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

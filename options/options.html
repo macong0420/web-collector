@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Collector - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Web Collector 设置</h1>
+
+    <section class="card">
+      <h2>GitHub 配置</h2>
+      <div class="form-group">
+        <label for="token">Personal Access Token</label>
+        <div class="input-row">
+          <input type="password" id="token" placeholder="ghp_xxxxxxxxxxxx" />
+          <button id="btn-verify" class="btn-secondary">验证</button>
+        </div>
+        <div class="hint">
+          需要 <code>repo</code> 权限（私有仓库）或 <code>public_repo</code> 权限（公开仓库）。
+          <a href="https://github.com/settings/tokens/new?scopes=repo&description=Web+Collector" target="_blank">创建 Token</a>
+        </div>
+        <div id="verify-status" class="status-msg"></div>
+      </div>
+
+      <div class="form-group" id="repo-section" hidden>
+        <label for="repo-select">选择仓库</label>
+        <div class="input-row">
+          <select id="repo-select">
+            <option value="">-- 选择仓库 --</option>
+          </select>
+          <button id="btn-refresh-repos" class="btn-secondary">刷新</button>
+        </div>
+        <div class="input-row" style="margin-top: 8px;">
+          <input type="text" id="new-repo-name" placeholder="或输入新仓库名" />
+          <button id="btn-create-repo" class="btn-secondary">创建</button>
+        </div>
+        <label class="checkbox-row" style="margin-top: 6px;">
+          <input type="checkbox" id="repo-private" checked />
+          <span>私有仓库</span>
+        </label>
+      </div>
+
+      <div id="connection-status" class="connection-status" hidden>
+        <span class="status-dot"></span>
+        <span id="connection-text"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>同步设置</h2>
+      <div class="form-group">
+        <label class="checkbox-row">
+          <input type="checkbox" id="auto-sync" checked />
+          <span>收藏后自动同步</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>数据管理</h2>
+      <div class="btn-group">
+        <button id="btn-export" class="btn-secondary">导出 JSON</button>
+        <button id="btn-import" class="btn-secondary">导入 JSON</button>
+        <button id="btn-clear" class="btn-danger">清空本地数据</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" hidden />
+    </section>
+
+    <div class="footer">
+      Web Collector v1.0.0 · 数据存储于 GitHub 仓库
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

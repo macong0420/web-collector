@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Web Collector</h1>
+    <div class="header-actions">
+      <button id="btn-manage" title="打开管理面板">Manage</button>
+      <button id="btn-settings" title="设置">⚙</button>
+    </div>
+  </header>
+
+  <div id="setup-notice" class="setup-notice" hidden>
+    <p>请先在设置中配置 GitHub Token 和仓库。</p>
+    <button id="btn-go-settings">前往设置</button>
+  </div>
+
+  <div id="collect-section" class="collect-section">
+    <div class="page-info">
+      <img id="page-favicon" class="favicon" src="" alt="">
+      <div class="page-details">
+        <div id="page-title" class="page-title"></div>
+        <div id="page-url" class="page-url"></div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <input type="text" id="input-tags" placeholder="标签（逗号分隔）" />
+    </div>
+    <div class="form-row">
+      <input type="text" id="input-folder" placeholder="文件夹（如 research/ai）" value="inbox" />
+    </div>
+
+    <button id="btn-collect" class="btn-primary">收藏此页面</button>
+    <div id="collect-status" class="status-msg"></div>
+  </div>
+
+  <div class="section-header">
+    <span>最近收藏</span>
+    <button id="btn-sync" class="btn-link" title="同步">⟳ 同步</button>
+  </div>
+  <div id="recent-list" class="recent-list"></div>
+  <div id="empty-recent" class="empty" hidden>暂无收藏</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
