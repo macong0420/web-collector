@@ -20,12 +20,59 @@
   </div>
 
   <div id="collect-section" class="collect-section">
-    <div class="page-info">
-      <img id="page-favicon" class="favicon" src="" alt="">
-      <div class="page-details">
-        <div id="page-title" class="page-title"></div>
-        <div id="page-url" class="page-url"></div>
-      </div>
+    <div class="segmented" role="tablist">
+      <button class="seg-btn active" data-type="page" role="tab" aria-selected="true">
+        <span class="seg-icon">📄</span><span class="seg-label">页面</span>
+      </button>
+      <button class="seg-btn" data-type="text" role="tab" aria-selected="false">
+        <span class="seg-icon">📝</span><span class="seg-label">文本</span>
+      </button>
+      <button class="seg-btn" data-type="image" role="tab" aria-selected="false">
+        <span class="seg-icon">🖼</span><span class="seg-label">图片</span>
+      </button>
+      <button class="seg-btn" data-type="link" role="tab" aria-selected="false">
+        <span class="seg-icon">🔗</span><span class="seg-label">链接</span>
+      </button>
+    </div>
+
+    <div class="tab-panels">
+      <section class="tab-panel" data-panel="page">
+        <div class="page-info">
+          <img id="page-favicon" class="favicon" src="" alt="">
+          <div class="page-details">
+            <div id="page-title" class="page-title"></div>
+            <div id="page-url" class="page-url"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="text" hidden>
+        <textarea id="input-text" class="textarea" rows="5" placeholder="粘贴或输入文字…&#10;打开 popup 时若有选中文本，会自动填入。"></textarea>
+        <input type="text" id="input-text-title" class="text-input" placeholder="标题（可选，默认取前 50 字）" />
+      </section>
+
+      <section class="tab-panel" data-panel="image" hidden>
+        <input type="text" id="input-image-url" class="text-input" placeholder="图片 URL（https://…）" />
+        <div class="image-tools">
+          <button id="btn-use-og" class="btn-secondary" type="button">使用当前页 og:image</button>
+        </div>
+        <div id="image-preview" class="image-preview" hidden>
+          <img id="image-preview-img" src="" alt="预览">
+        </div>
+        <input type="text" id="input-image-title" class="text-input" placeholder="标题（可选）" />
+      </section>
+
+      <section class="tab-panel" data-panel="link" hidden>
+        <input type="text" id="input-link-url" class="text-input" placeholder="链接 URL（https://…）" />
+        <div id="link-preview" class="link-preview" hidden>
+          <img id="link-preview-favicon" class="favicon" src="" alt="">
+          <div class="link-preview-info">
+            <div id="link-preview-title" class="link-preview-title"></div>
+            <div id="link-preview-desc" class="link-preview-desc"></div>
+          </div>
+        </div>
+        <div id="link-loading" class="link-loading" hidden>抓取链接信息中…</div>
+      </section>
     </div>
 
     <div class="form-row">

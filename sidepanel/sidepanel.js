@@ -58,6 +58,12 @@ function setupEventListeners() {
   document.getElementById("modal-close").addEventListener("click", closeModal);
   document.getElementById("detail-modal").querySelector(".modal-backdrop").addEventListener("click", closeModal);
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("detail-modal").classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
   document.getElementById("btn-save").addEventListener("click", handleSaveItem);
   document.getElementById("btn-delete").addEventListener("click", handleDeleteItem);
 
@@ -299,6 +305,7 @@ function openModal(itemId) {
   editingItemId = itemId;
   editingTags = [...item.tags];
 
+  document.getElementById("detail-title").textContent = item.title || TYPE_LABELS[item.type] || "编辑收藏";
   document.getElementById("edit-title").value = item.title;
   document.getElementById("edit-folder").value = item.folder;
   document.getElementById("detail-content").textContent = item.content;
@@ -319,11 +326,11 @@ function openModal(itemId) {
 
   renderEditTags();
 
-  document.getElementById("detail-modal").hidden = false;
+  document.getElementById("detail-modal").classList.add("is-open");
 }
 
 function closeModal() {
-  document.getElementById("detail-modal").hidden = true;
+  document.getElementById("detail-modal").classList.remove("is-open");
   editingItemId = null;
   editingTags = [];
 }
